@@ -131,18 +131,18 @@ const DOOD=['<path d="M16 27C2 18 4 6 11 6q4 0 5 5 1-5 5-5c7 0 9 12-5 21"/>','<p
 const sprinkle=()=>[0,1,2,3,4,5].map(i=>`<span class="d d${i}">${svg(DOOD[i%4])}</span>`).join('');
 const stopCam=()=>{if(cam)cam.getTracks().forEach(t=>t.stop());cam=null};
 function openCam(){navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}}).then(c=>{if(page!=='scan'){c.getTracks().forEach(t=>t.stop());return}cam=c;S.camOk=1;save();scan.msg='';R()}).catch(()=>{scan.msg='Camera is blocked or unavailable. Allow it in browser settings, or choose a photo.';R()})}
-const WEB3_KEY='';
+const WEB3_KEY='bb6c5ee8-3bc5-4241-9606-c4ac25f0c745';
 async function post(form,fields){if(!WEB3_KEY)throw 0;const{email,...f}=fields;const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3_KEY,subject:'MediNest '+form,message:'-',...f,...(email?{email}:{})})});if(!(await r.json()).success)throw 0}
 const mascot='<path d="M10 3h12v5H10z" fill="#FFFCF2"/><path d="M9 8q-4 2-4 7v10q0 4 4 4h14q4 0 4-4V15q0-5-4-7z" fill="#DDEBC8"/><g class="eyes"><circle cx="12" cy="17" r="1"/><circle cx="20" cy="17" r="1"/></g><path d="M13 21q3 3 6 0M5 19q-5-1-4-6M27 19q4 2 3 6M11 29v2M21 29v2"/>';
 const HI=['Hi, I’m Pilly!','Check the label first ♡','Sip some water today','You’re doing great'];let hi=0,sayT;
 $('pal').innerHTML=svg(mascot);$('pal').onclick=()=>{$('say').textContent=HI[hi++%HI.length];clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',2500)};
 async function sendHelp(){const t=$('msg').value.trim(),r=$('rm').value.trim(),out=x=>{if($('sent'))$('sent').textContent=x};if(!t)return out('Write your message first.');if($('rm').value&&!$('rm').checkValidity())return out('Check your email address, or leave it empty.');if(Date.now()-S.sent<6e4)return out('Please wait a minute before sending again.');out('Sending…');
 try{await post('help',{message:t.slice(0,2000),email:r});S.sent=Date.now();save();if($('msg'))$('msg').value='';out('Sent. Thank you ♡')}catch(e){out('Not sent. Check your internet and try again.')}}
-const DONATE_URL='';
+const DONATE_URL='https://ko-fi.com/pillymedinest';
 let stars=0;
 const pop=h=>{$('pop').innerHTML=h?`<div class="shade"><div class="card sheet" role="dialog" aria-modal="true">${h}</div></div>`:''};
 const askFb=()=>pop(`${svg(mascot,'big hop')}<h1>How is MediNest?</h1><p>Tap the stars</p><div class="stars">${[1,2,3,4,5].map(i=>`<button data-a="star" data-v="${i}" aria-label="${i} of 5 stars" class="${i<=stars?'on':''}">${svg(DOOD[1])}</button>`).join('')}</div><button class="main" data-a="sendfb">Send</button><button data-a="skipfb">Skip</button>`);
-async function thanks(){S.fb=1;save();let sent=false;try{await post('feedback',{stars,message:''});sent=true}catch(e){}
+async function thanks(){S.fb=1;save();let sent=false;try{await post('feedback',{stars,message:stars+' of 5 stars'});sent=true}catch(e){}
 pop(`<div class="party">${sprinkle()}${svg(mascot,'big hop')}</div><h1>Thank you so much ♡</h1><p>We will improve more in the future.</p>${sent?'':'<p><small>Your rating was not sent.</small></p>'}${DONATE_URL?'<p>Enjoying MediNest? A small gift helps it grow. Totally optional.</p><button class="main" data-a="donate">♡ Support MediNest</button><button data-a="skipfb">Maybe later</button>':'<button class="main" data-a="skipfb">Close</button>'}`)}
 const G={load:()=>`<div class="hero load">${sprinkle()}${svg(mascot,'big')}<h1>MediNest</h1><p>tucking in your nest…</p><div class="bar"><i></i></div></div>`,
 intro:()=>`<div class="hero">${sprinkle()}<div class="bubble card">${['Hi! I’m Pilly ♡','Say cheese, medicine!','Ding ding, pill time!'][slide]}</div><div class="stage">${svg(mascot,'big hop')}<span>${svg(slide===1?IC.scan:slide===2?IC.today:DOOD[0])}</span></div><h1>${INTRO[slide][0]}</h1><p>${INTRO[slide][1]}</p><p class="dots">${[0,1,2].map(i=>`<i class="${i===slide?'on':''}"></i>`).join('')}</p><button class="main" data-a="next">${slide<2?'Next ♡':'Let’s begin ♡'}</button></div>`,
