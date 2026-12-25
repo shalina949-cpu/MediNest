@@ -80,6 +80,8 @@ nav button.on,.cal button.sel{background:var(--p);box-shadow:0 3px 0 var(--pd)}
 button:disabled{opacity:.7;cursor:progress}:focus-visible{outline:3px solid #D96C8C;outline-offset:2px}
 
 label input,label select{display:block}.check input,.days input{display:inline-block}
+@media(min-width:820px){body:has(>nav[hidden]){padding-left:32px}}
+.pw{display:block;position:relative;width:100%}.pw input{padding-right:52px}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;min-height:36px;margin:0;padding:0;border:0;background:none;box-shadow:none}.pw button:active{transform:translateY(-50%)}
 </style></head><body><div id="al"></div><div id="pop"></div><div id="say" class="card" aria-live="polite"></div><button id="pal" aria-label="Say hi to Pilly"></button><main id="m"></main><nav id="n"></nav><script>
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rand=n=>crypto.getRandomValues(new Uint8Array(n)),uid=()=>Array.from(rand(8),b=>b.toString(16).padStart(2,'0')).join(''),day=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -227,4 +229,9 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});addEve
 // Another MediNest window saved: pick up its copy so the two do not overwrite each other.
 addEventListener('storage',async e=>{if(e.key!==VAULT&&e.key!==null)return;const had=!!box;box=read(VAULT);if(!key){if(had!==!!box)location.reload();return}try{S=clean(await unseal(box,key));if(!locked)R()}catch(x){location.reload()}});
 R();setTimeout(()=>{gate='';R();check()},2900);setInterval(()=>{idle();check()},15000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam){stopCam();R()}if(!document.hidden){idle();check()}});
-</script></body></html>
+</script><script>
+(()=>{const eye='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16q13-16 26 0-13 16-26 0"/><circle cx="16" cy="16" r="4"/>',slash='<path d="M6 27L26 5"/>';
+const add=()=>document.querySelectorAll('#m input[type=password]:not([data-eye])').forEach(i=>{i.dataset.eye=1;const w=document.createElement('span'),b=document.createElement('button');w.className='pw';i.before(w);b.type='button';b.innerHTML=eye+'</svg>';b.setAttribute('aria-label','Show PIN');b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=eye+(show?slash:'')+'</svg>';b.setAttribute('aria-label',show?'Hide PIN':'Show PIN')};w.append(i,b)});
+new MutationObserver(add).observe(document.getElementById('m'),{childList:true,subtree:true});add()})();
+</script>
+</body></html>
